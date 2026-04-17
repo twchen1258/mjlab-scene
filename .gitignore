@@ -13,8 +13,16 @@ artifacts/
 .venv/
 render_robots.py
 benchmark_results/
+*:Zone.Identifier
 
 # Documentation outputs.
 **/_build/*
 **/generated/*
 
+
+# generated meshes
+scene/scene_collision_parts/
+scene/scene_collision_vhacd.obj
+scene/scene_collision_dec.obj
+scene/vhacd_log.txt
+scene/scene.obj
