@@ -67,19 +67,29 @@ Use `uv run` (project standard):
 uv run --with pymeshlab --with pybullet \
   python scripts/tools/build_collision_meshes.py \
   --input-obj scene/scene.obj \
-  --target-faces 5000 \
-  --vhacd-resolution 500000 \
-  --vhacd-concavity 0.001 \
-  --vhacd-max-verts 64
+  --vhacd-resolution 1000000 \
+  --vhacd-concavity 0.00001 \
+  --vhacd-max-verts 32 \
+  --vhacd-min-volume 0.000001 \
+  --skip-decimate
 ```
+
+### VHACD parameters
+
+| Flag | Default | Effect |
+|------|---------|--------|
+| `--vhacd-resolution` | 500000 | Voxel resolution — higher = more accurate shape capture |
+| `--vhacd-concavity` | 0.0001 | Concavity tolerance — lower = more convex pieces |
+| `--vhacd-max-verts` | 64 | Max vertices per hull — lower = lighter for MuJoCo |
+| `--vhacd-min-volume` | 0.00001 | Min hull volume — lower = hulls for small features |
+| `--vhacd-plane-downsampling` | 2 | Plane fitting accuracy (1=best, 4=fastest) |
+| `--vhacd-ch-downsampling` | 2 | Hull fitting accuracy (1=best, 4=fastest) |
 
 Tuning tips:
 
-- More detailed convex fit:
-  - lower `--vhacd-concavity` (e.g. `0.0025 -> 0.001 -> 0.0005`)
-  - increase `--vhacd-resolution` (e.g. `200000 -> 500000 -> 1000000`)
-- More aggressive decimation:
-  - lower `--target-faces`
+- More pieces / finer fit: lower `--vhacd-concavity` and `--vhacd-min-volume`
+- More accurate hull shapes: set `--vhacd-plane-downsampling 1 --vhacd-ch-downsampling 1`
+- Skip decimated mesh if only using convex parts: `--skip-decimate`
 
 ## How To Run (Reference Motion Playback)
 

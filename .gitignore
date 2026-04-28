@@ -26,3 +26,11 @@ scene/scene_collision_vhacd.obj
 scene/scene_collision_dec.obj
 scene/vhacd_log.txt
 scene/scene.obj
+
+# model checkpoints
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+checkpoints/

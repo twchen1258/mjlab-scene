@@ -26,7 +26,8 @@ def unitree_g1_flat_tracking_scene_env_cfg(
   collision_parts_glob = "scene/scene_collision_parts/*.obj"
   has_parts = len(list(Path(".").glob(collision_parts_glob))) > 0
   # has_parts = False
-  has_decimated = collision_dec.exists()
+  # has_decimated = collision_dec.exists()
+  has_decimated = False
 
   collision_obj: str | None = None
   collision_parts: str | None = None
@@ -44,8 +45,8 @@ def unitree_g1_flat_tracking_scene_env_cfg(
     collision_obj=collision_obj,
     collision_parts_glob=collision_parts,
     body_name="scene",
-    body_pos=(-0.2, 0.78, 1.27),
-    body_quat=(0.0, 0.0, 0.8870, -0.4617),
+    body_pos=(0, 0, -0.08),
+    body_quat=(0.707, 0.707, 0, 0),
     rgba=(0.75, 0.75, 0.75, 1.0),
     visual_geom_group=3,
     collision_geom_group=4,

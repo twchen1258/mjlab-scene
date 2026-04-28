@@ -376,7 +376,15 @@ class Simulation:
     if not self.wp_device.is_cuda:
       return False
 
-    driver_ver = wp.context.runtime.driver_version
+    runtime = None
+    # Warp moved internal runtime access in newer builds; if unavailable, simply
+    # disable graph capture and continue with regular kernel launches.
+    if hasattr(wp, "context") and getattr(wp.context, "runtime", None) is not None:
+      runtime = wp.context.runtime
+    elif hasattr(wp, "_src") and hasattr(wp._src, "context"):
+      runtime = getattr(wp._src.context, "runtime", None)
+
+    driver_ver = None if runtime is None else runtime.driver_version
     has_mempool = wp.is_mempool_enabled(self.wp_device)
 
     if driver_ver is None:

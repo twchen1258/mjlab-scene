@@ -47,6 +47,9 @@ def _run_vhacd(
   resolution: int,
   max_vertices_per_ch: int,
   concavity: float,
+  plane_downsampling: int = 1,
+  convexhull_downsampling: int = 1,
+  min_volume_per_ch: float = 0.00001,
 ) -> None:
   try:
     import pybullet as p  # type: ignore
@@ -67,12 +70,13 @@ def _run_vhacd(
       resolution=resolution,
       maxNumVerticesPerCH=max_vertices_per_ch,
       concavity=concavity,
-      planeDownsampling=4,
-      convexhullDownsampling=4,
+      planeDownsampling=plane_downsampling,
+      convexhullDownsampling=convexhull_downsampling,
       alpha=0.05,
       beta=0.05,
       pca=0,
       mode=0,
+      minVolumePerCH=min_volume_per_ch,
     )
   finally:
     p.disconnect(cid)
@@ -207,6 +211,24 @@ def main() -> None:
     help="VHACD concavity threshold",
   )
   parser.add_argument(
+    "--vhacd-plane-downsampling",
+    type=int,
+    default=2,
+    help="VHACD plane downsampling (1=most accurate, 4=faster)",
+  )
+  parser.add_argument(
+    "--vhacd-ch-downsampling",
+    type=int,
+    default=2,
+    help="VHACD convex hull downsampling (1=most accurate, 4=faster)",
+  )
+  parser.add_argument(
+    "--vhacd-min-volume",
+    type=float,
+    default=0.00001,
+    help="VHACD min volume per convex hull (smaller = more hulls for tiny features)",
+  )
+  parser.add_argument(
     "--skip-decimate",
     action="store_true",
     help="Skip decimated mesh generation",
@@ -238,6 +260,9 @@ def main() -> None:
       resolution=args.vhacd_resolution,
       max_vertices_per_ch=args.vhacd_max_verts,
       concavity=args.vhacd_concavity,
+      plane_downsampling=args.vhacd_plane_downsampling,
+      convexhull_downsampling=args.vhacd_ch_downsampling,
+      min_volume_per_ch=args.vhacd_min_volume,
     )
     parts = _split_vhacd_output_to_parts(args.vhacd_obj, args.vhacd_parts_dir)
     print(f"[INFO] VHACD done. Split into {parts} parts at {args.vhacd_parts_dir}")
